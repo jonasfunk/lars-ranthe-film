@@ -3,84 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lars Ranthe — danske film 2011–2026</title>
+<title>Lars Ranthe — danske produktioner 2011–2026</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f9f8f5; color: #1a1a18; padding: 2rem; min-height: 100vh; }
   @media (prefers-color-scheme: dark) {
     body { background: #1a1a18; color: #f1efe8; }
     .card { background: #2c2c2a; }
-    .section-label { color: #888780; }
-    .card-name { }
-    .card-sub { color: #888780; }
-    .card-count { color: #f1efe8; }
-    .legend-item { color: #b4b2a9; }
-    .legend-item.primary { color: #f1efe8; }
-    .footer { color: #5f5e5a; border-top-color: rgba(255,255,255,.08); }
   }
-  .container { max-width: 760px; margin: 0 auto; }
+  .container { max-width: 780px; margin: 0 auto; }
   h1 { font-size: 20px; font-weight: 500; margin-bottom: 4px; }
   .subtitle { font-size: 14px; color: #888780; margin-bottom: 2rem; }
   .cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 2rem; }
   .card { background: #f1efe8; border-radius: 8px; padding: 12px; border-top: 3px solid transparent; }
   .card-name { font-size: 11px; font-weight: 500; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .card-count { font-size: 22px; font-weight: 500; }
-  .card-sub { font-size: 11px; color: #888780; margin-top: 2px; }
-  .section-label { font-size: 13px; color: #5f5e5a; margin-bottom: 10px; }
+  .card-sub { font-size: 10px; color: #888780; margin-top: 2px; }
+  .section-label { font-size: 13px; color: #5f5e5a; margin-bottom: 6px; }
+  .hint { font-size: 11px; color: #888780; margin-bottom: 10px; }
   .chart-wrap { position: relative; width: 100%; }
   .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
   .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5f5e5a; }
   .legend-item.primary { color: #1a1a18; font-weight: 500; }
-  @media (prefers-color-scheme: dark) { .legend-item.primary { color: #f1efe8; } }
+  @media (prefers-color-scheme: dark) { .legend-item.primary { color: #f1efe8; } .legend-item { color: #b4b2a9; } .card-sub { color: #888780; } }
   .legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
   .footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(0,0,0,.08); font-size: 12px; color: #888780; }
   .footer a { color: #888780; }
-  @media (max-width: 600px) {
-    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    body { padding: 1rem; }
-  }
+  @media (prefers-color-scheme: dark) { .footer { border-top-color: rgba(255,255,255,.08); } }
+  @media (max-width: 600px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } body { padding: 1rem; } }
 </style>
 </head>
 <body>
 <div class="container">
 
-  <h1>Danske film pr. skuespiller</h1>
-  <p class="subtitle">Lars Ranthe sammenlignet med fire andre danske skuespillere — spillefilm 2011–2026</p>
+  <h1>Danske produktioner pr. skuespiller</h1>
+  <p class="subtitle">Lars Ranthe sammenlignet med fire andre — spillefilm og tv-serier 2011–2026</p>
 
   <div class="cards">
     <div class="card" style="border-top-color:#7F77DD;">
       <p class="card-name" style="color:#7F77DD;">Lars Ranthe</p>
-      <p class="card-count">23</p>
-      <p class="card-sub">film</p>
+      <p class="card-count">42</p>
+      <p class="card-sub">23 film · 19 tv</p>
     </div>
     <div class="card" style="border-top-color:#1D9E75;">
       <p class="card-name" style="color:#1D9E75;">Søren Malling</p>
-      <p class="card-count">25</p>
-      <p class="card-sub">film</p>
+      <p class="card-count">35</p>
+      <p class="card-sub">25 film · 10 tv</p>
     </div>
     <div class="card" style="border-top-color:#378ADD;">
       <p class="card-name" style="color:#378ADD;">Nikolaj Lie Kaas</p>
-      <p class="card-count">15</p>
-      <p class="card-sub">film</p>
+      <p class="card-count">23</p>
+      <p class="card-sub">16 film · 7 tv</p>
     </div>
     <div class="card" style="border-top-color:#D85A30;">
       <p class="card-name" style="color:#D85A30;">Pilou Asbæk</p>
-      <p class="card-count">10</p>
-      <p class="card-sub">film</p>
+      <p class="card-count">16</p>
+      <p class="card-sub">10 film · 6 tv</p>
     </div>
     <div class="card" style="border-top-color:#888780;">
       <p class="card-name" style="color:#888780;">Thomas Bo Larsen</p>
-      <p class="card-count">9</p>
-      <p class="card-sub">film</p>
+      <p class="card-count">12</p>
+      <p class="card-sub">9 film · 3 tv</p>
     </div>
   </div>
 
   <p class="section-label">Samlet antal (2011–2026)</p>
+  <p class="hint">Mørk farve = spillefilm · lys farve = tv-serier</p>
   <div class="chart-wrap" style="height:220px;margin-bottom:2.5rem;">
-    <canvas id="totalChart" role="img" aria-label="Vandret søjlediagram: Søren Malling 25, Lars Ranthe 23, Nikolaj Lie Kaas 15, Pilou Asbæk 10, Thomas Bo Larsen 9 danske film">Søren Malling 25, Lars Ranthe 23, Nikolaj Lie Kaas 15, Pilou Asbæk 10, Thomas Bo Larsen 9.</canvas>
+    <canvas id="totalChart" role="img" aria-label="Stablet søjlediagram: Lars Ranthe 42, Søren Malling 35, Nikolaj Lie Kaas 23, Pilou Asbæk 16, Thomas Bo Larsen 12">Lars Ranthe 42 (23 film + 19 tv), Søren Malling 35 (25 film + 10 tv), Nikolaj Lie Kaas 23, Pilou Asbæk 16, Thomas Bo Larsen 12.</canvas>
   </div>
 
-  <p class="section-label">Film pr. år</p>
+  <p class="section-label">Produktioner pr. år (film + tv-serier)</p>
   <div class="legend">
     <span class="legend-item primary"><span class="legend-dot" style="background:#7F77DD;"></span>Lars Ranthe</span>
     <span class="legend-item"><span class="legend-dot" style="background:#1D9E75;"></span>Søren Malling</span>
@@ -89,10 +82,10 @@
     <span class="legend-item"><span class="legend-dot" style="background:#888780;"></span>Thomas Bo Larsen</span>
   </div>
   <div class="chart-wrap" style="height:280px;">
-    <canvas id="yearChart" role="img" aria-label="Linjediagram 2011-2026: Lars Ranthe med konstant aktivitet, Søren Malling med toppe i 2015 og 2017, Pilou Asbæk aktiv 2011-2015.">Se samlet tal ovenfor.</canvas>
+    <canvas id="yearChart" role="img" aria-label="Linjediagram 2011-2026. Lars Ranthe topper i 2018 med 6 produktioner.">Se samlet data ovenfor.</canvas>
   </div>
 
-  <p class="footer">Kilde: <a href="https://danskefilm.dk" target="_blank">danskefilm.dk</a> — kun spillefilm talt, ikke tv-serier. Data pr. juni 2026.</p>
+  <p class="footer">Kilde: <a href="https://danskefilm.dk" target="_blank">danskefilm.dk</a> — tv-serier talt ved premiereår. Data pr. juni 2026.</p>
 
 </div>
 
@@ -102,33 +95,40 @@ const dark = matchMedia('(prefers-color-scheme:dark)').matches;
 const grid = dark ? 'rgba(255,255,255,.08)' : 'rgba(0,0,0,.08)';
 const tick = dark ? '#B4B2A9' : '#5F5E5A';
 
-const actors = ['Søren Malling','Lars Ranthe','Nikolaj Lie Kaas','Pilou Asbæk','Thomas Bo Larsen'];
-const totals = [25,23,15,10,9];
-const colors = ['#1D9E75','#7F77DD','#378ADD','#D85A30','#888780'];
-const barBg = actors.map((a,i) => a==='Lars Ranthe' ? colors[i] : colors[i]+'88');
+const actors = ['Lars Ranthe','Søren Malling','Nikolaj Lie Kaas','Pilou Asbæk','Thomas Bo Larsen'];
+const filmCounts = [23,25,16,10,9];
+const tvCounts = [19,10,7,6,3];
+const colors = ['#7F77DD','#1D9E75','#378ADD','#D85A30','#888780'];
+const tvColors = ['#AFA9EC','#5DCAA5','#85B7EB','#F0997B','#B4B2A9'];
 
 new Chart(document.getElementById('totalChart'), {
   type:'bar',
-  data:{ labels:actors, datasets:[{ data:totals, backgroundColor:barBg, borderWidth:0, borderRadius:4 }] },
+  data:{
+    labels:actors,
+    datasets:[
+      { label:'Spillefilm', data:filmCounts, backgroundColor:colors, borderWidth:0 },
+      { label:'Tv-serier', data:tvCounts, backgroundColor:tvColors, borderWidth:0 }
+    ]
+  },
   options:{
     indexAxis:'y', responsive:true, maintainAspectRatio:false,
-    plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label:c=>' '+c.raw+' film' } } },
+    plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label:c=>' '+c.dataset.label+': '+c.raw } } },
     scales:{
-      x:{ max:30, grid:{color:grid}, ticks:{color:tick,font:{size:12}} },
-      y:{ grid:{display:false}, ticks:{ color:c=>actors[c.index]==='Lars Ranthe'?'#7F77DD':tick, font:{size:13} } }
+      x:{ stacked:true, max:50, grid:{color:grid}, ticks:{color:tick,font:{size:12}} },
+      y:{ stacked:true, grid:{display:false}, ticks:{ color:c=>actors[c.index]==='Lars Ranthe'?'#7F77DD':tick, font:{size:13} } }
     }
   }
 });
 
 const years = ['2011','2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','2026'];
 const yd = [
-  [1,3,2,0,5,1,4,0,3,0,1,2,1,1,1,0],
-  [1,1,2,2,0,3,0,1,1,2,0,3,2,3,1,1],
-  [1,1,2,1,2,1,1,1,1,1,0,1,0,1,1,0],
-  [2,1,1,3,2,0,0,0,0,0,0,0,1,0,0,0],
-  [0,0,1,0,2,0,1,1,0,2,0,1,1,0,0,0],
+  [1,1,5,3,0,5,2,6,2,2,1,4,3,3,3,1],
+  [2,3,3,1,5,3,4,1,5,1,1,2,1,2,1,0],
+  [2,2,2,1,2,2,1,1,2,1,0,2,1,3,1,0],
+  [3,1,1,4,2,0,0,0,1,1,0,0,1,1,0,1],
+  [0,0,1,0,2,1,1,2,0,2,0,1,1,1,0,0],
 ];
-const dashes = [[6,3],[],[3,3],[1,4],[8,4,2,4]];
+const dashes = [[],[6,3],[3,3],[1,4],[8,4,2,4]];
 
 new Chart(document.getElementById('yearChart'), {
   type:'line',
@@ -149,7 +149,7 @@ new Chart(document.getElementById('yearChart'), {
     plugins:{ legend:{display:false} },
     scales:{
       x:{ grid:{color:grid}, ticks:{color:tick,font:{size:11},maxRotation:45,autoSkip:false} },
-      y:{ min:0, max:6, grid:{color:grid}, ticks:{stepSize:1,color:tick,font:{size:12}} }
+      y:{ min:0, max:7, grid:{color:grid}, ticks:{stepSize:1,color:tick,font:{size:12}} }
     }
   }
 });
