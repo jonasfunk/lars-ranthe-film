@@ -19,11 +19,10 @@
   .card-count { font-size: 22px; font-weight: 500; }
   .card-sub { font-size: 10px; color: #888780; margin-top: 2px; }
   .chart-wrap { position: relative; width: 100%; }
-  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
-  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5f5e5a; }
-  .legend-item.primary { color: #1a1a18; font-weight: 500; }
-  @media (prefers-color-scheme: dark) { .legend-item { color: #b4b2a9; } .legend-item.primary { color: #f1efe8; } .section-label { color: #888780; } }
-  .legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #5f5e5a; }
+  @media (prefers-color-scheme: dark) { .legend-item { color: #b4b2a9; } .section-label { color: #888780; } }
+  .legend-swatch { flex-shrink: 0; }
   .footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(0,0,0,.08); font-size: 12px; color: #888780; }
   .footer a { color: #888780; }
   @media (prefers-color-scheme: dark) { .footer { border-top-color: rgba(255,255,255,.08); } }
@@ -60,17 +59,11 @@
     <canvas id="chart10" role="img" aria-label="Lars Ranthe 42, Søren Malling 35, Trine Dyrholm 26, Danica Curcic 26, Nikolaj Lie Kaas 23, Pilou Asbæk 16, Paprika Steen 15, Sofie Gråbøl 14, Thomas Bo Larsen 12, Sidse Babett Knudsen 9">Se data i kortene ovenfor.</canvas>
   </div>
 
-  <p class="section-label">Kvindernes aktivitet pr. år — med Lars Ranthe som reference</p>
-  <div class="legend">
-    <span class="legend-item"><span style="width:16px;height:0;border-top:2px dashed #7F77DD;display:inline-block;"></span>Lars Ranthe</span>
-    <span class="legend-item primary"><span class="legend-dot" style="background:#C43B72;"></span>Trine Dyrholm</span>
-    <span class="legend-item"><span class="legend-dot" style="background:#BA7517;"></span>Danica Curcic</span>
-    <span class="legend-item"><span class="legend-dot" style="background:#639922;"></span>Paprika Steen</span>
-    <span class="legend-item"><span class="legend-dot" style="background:#A32D2D;"></span>Sofie Gråbøl</span>
-    <span class="legend-item"><span class="legend-dot" style="background:#185FA5;"></span>Sidse Babett Knudsen</span>
-  </div>
-  <div class="chart-wrap" style="height:280px;">
-    <canvas id="femaleChart" role="img" aria-label="Linjediagram 2011-2026 for kvindelige skuespillere med Lars Ranthe som reference.">Se data ovenfor.</canvas>
+  <p class="section-label">Aktivitet pr. år — alle 10 skuespillere</p>
+  <p class="hint">Hold musen over et punkt for at se produktionerne det år</p>
+  <div class="legend" id="yearLegend"></div>
+  <div class="chart-wrap" style="height:320px;">
+    <canvas id="allChart" role="img" aria-label="Linjediagram 2011-2026 for alle 10 skuespillere.">Se data ovenfor.</canvas>
   </div>
 
   <p class="footer">Kilde: <a href="https://danskefilm.dk" target="_blank">danskefilm.dk</a> — tv-serier talt ved premiereår. Data pr. juni 2026.</p>
@@ -108,32 +101,219 @@ new Chart(document.getElementById('chart10'),{
 });
 
 const years=['2011','2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','2026'];
-const fn=['Lars Ranthe','Trine Dyrholm','Danica Curcic','Paprika Steen','Sofie Gråbøl','Sidse Babett Knudsen'];
-const fc=['#7F77DD','#C43B72','#BA7517','#639922','#A32D2D','#185FA5'];
-const fd=[[4,4],[],[6,3],[3,3],[1,4],[8,4,2,4]];
-const fyd=[
+
+const yd10=[
   [1,1,5,3,0,5,2,6,2,2,1,4,3,3,3,1],
+  [2,3,3,1,5,3,4,1,5,1,1,2,1,2,1,0],
   [1,2,1,2,2,2,2,2,3,1,1,1,0,1,2,3],
   [1,1,2,4,2,1,1,1,2,2,2,2,1,0,2,2],
+  [2,2,2,1,2,2,1,1,2,1,0,2,1,3,1,0],
+  [3,1,1,4,2,0,0,0,1,1,0,0,1,1,0,1],
   [2,1,0,3,0,2,1,1,0,0,0,0,2,2,1,0],
   [0,1,1,1,0,1,0,2,1,0,1,4,1,0,1,0],
+  [0,0,1,0,2,1,1,2,0,2,0,1,1,1,0,0],
   [1,1,0,2,0,0,0,0,1,2,0,0,1,1,0,0],
 ];
 
-new Chart(document.getElementById('femaleChart'),{
+const dashes=[
+  [],
+  [6,3],
+  [],
+  [5,3],
+  [3,3],
+  [1,4],
+  [3,5],
+  [2,4],
+  [8,4,2,4],
+  [7,3,2,3],
+];
+
+const productions={
+  'Lars Ranthe':{
+    '2011':['Dirch'],
+    '2012':['Fortidens skygge'],
+    '2013':['Jagten','Skytten','Badehotellet','Valg i kommunen','Dicte'],
+    '2014':['Klassefesten 2','Kartellet','Dicte 2'],
+    '2016':['Kollektivet','Der kommer en dag','Kærlighed og andre katastrofer','Dicte 3'],
+    '2017':['Mercur','Herrens veje'],
+    '2018':['Så længe jeg lever','Broen IV','Håbet','Friheden','Kriger','Greyzone'],
+    '2019':['Jagtsæson','Forhøret'],
+    '2020':['Druk','Malous jul'],
+    '2021':['Kastanjemanden'],
+    '2022':['Alle for fire','Kærlighed for voksne','Bamse','Carmen Curlers'],
+    '2023':['Bytte bytte baby','Asfalt','Agent'],
+    '2024':['Jagtsæson 2','Fuld af kærlighed','Børnene fra Sølvgade'],
+    '2025':['Rejseholdet - det første mord','Løgnen','Reservatet'],
+    '2026':['Vores løfte'],
+  },
+  'Søren Malling':{
+    '2011':['Alle for én','Borgen'],
+    '2012':['En kongelig affære','Kapringen','Talenttyven'],
+    '2013':['Skytten','I lossens time','Tomgang'],
+    '2014':['1864'],
+    '2015':['Mænd & Høns','Skammerens datter','Idealisten','Krigen','Emma og Julemanden'],
+    '2016':['Forældre','Bedrag','Dicte 3'],
+    '2017':['Drøberne fra Nibe','Mesteren','Den bedste mand','Gud taler ud'],
+    '2018':['Kriger'],
+    '2019':['Skammerens datter II','De frivillige','Gooseboy','Gidseltagningen II','Forhøret'],
+    '2020':['Efterforskningen'],
+    '2021':['Margrete den første'],
+    '2022':['Rose','Lykkelige omstændigheder'],
+    '2023':['Bastarden'],
+    '2024':['Den grænseløse','Graverne'],
+    '2025':['Den sidste viking'],
+  },
+  'Trine Dyrholm':{
+    '2011':['Værelse 304'],
+    '2012':['En kongelig affære','Den skaldede frisør'],
+    '2013':['Skytten'],
+    '2014':['En du elsker','Arvingerne I'],
+    '2015':['Lang historie kort','Arvingerne II'],
+    '2016':['Kollektivet','Ditte & Louise 2'],
+    '2017':['Du forsvinder','Arvingerne III'],
+    '2018':['Ditte og Louise','Unge Astrid'],
+    '2019':['Dronningen','Psykosia','Forhøret'],
+    '2020':['Erna i krig'],
+    '2021':['Margrete den første'],
+    '2022':['Ingen kender dagen'],
+    '2024':['Birthday Girl'],
+    '2025':['Pigen med nålen','Det andet offer'],
+    '2026':['Pigedyr','Begyndelser','Hjem'],
+  },
+  'Danica Curcic':{
+    '2011':['Den som draber'],
+    '2012':['Over kanten'],
+    '2013':['Broen II','Tomgang'],
+    '2014':['Lev stærkt','Fasandrøberne','Stille hjerte','All Inclusive'],
+    '2015':['Lang historie kort','Guldkysten'],
+    '2016':['Fuglene over sundet'],
+    '2017':['Darling'],
+    '2018':['Kriger'],
+    '2019':['Mødregruppen','Forhøret'],
+    '2020':['Undtagelsen','Equinox'],
+    '2021':['Skyggen i mit øje','Kastanjemanden'],
+    '2022':['Ønskebarn','Riget Exodus'],
+    '2023':['Ustyrlig'],
+    '2025':['Fremmed - det første opgør','Reservatet'],
+    '2026':['Paradis','Vores løfte'],
+  },
+  'Nikolaj Lie Kaas':{
+    '2011':['Dirch','Beast'],
+    '2012':['Sover Dolly på ryggen','Forbrydelsen III'],
+    '2013':['Kvinden i buret','Skytten'],
+    '2014':['Fasandrøberne'],
+    '2015':['En chance til','Mænd & Høns'],
+    '2016':['Flaskepost fra P','Bedrag'],
+    '2017':['Du forsvinder'],
+    '2018':['Journal 64'],
+    '2019':['Kollision','Forhøret'],
+    '2020':['Retfærdighedens ryttere'],
+    '2022':['Fødre og Mødre','Riget Exodus'],
+    '2023':['Agent'],
+    '2024':['Vejen hjem','De bedste år','Familier som vores'],
+    '2025':['Den sidste viking'],
+  },
+  'Pilou Asbæk':{
+    '2011':['En familie','Bora Bora','Borgen'],
+    '2012':['Kapringen'],
+    '2013':['Spies og Glistrup'],
+    '2014':['Kapgang','Fasandrøberne','Stille hjerte','1864'],
+    '2015':['9. April','Krigen'],
+    '2019':['Forhøret'],
+    '2020':['Efterforskningen'],
+    '2023':['Når befrielsen kommer'],
+    '2024':['Den gode stemning'],
+    '2026':['Slangedræber'],
+  },
+  'Paprika Steen':{
+    '2011':['Superclásico','Lykke'],
+    '2012':['Den skaldede frisør'],
+    '2014':['Kolbøttefabrikken','Stille hjerte','Partiets mand'],
+    '2016':['Antboy 3','Undercover'],
+    '2017':['Gidseltagningen'],
+    '2018':['Den tid på året'],
+    '2023':['Toves værelse','Nattevagten 2'],
+    '2024':['Familier som vores','NamaStay'],
+    '2025':['Mango'],
+  },
+  'Sofie Gråbøl':{
+    '2012':['Forbrydelsen III'],
+    '2013':['I lossens time'],
+    '2014':['Det andet liv'],
+    '2016':['Der kommer en dag'],
+    '2018':['Den tid på året','Liberty'],
+    '2019':['Harpiks'],
+    '2021':['Venuseffekten'],
+    '2022':['Vildmand','Rose','Natten har øjne','Dag & nat'],
+    '2023':['Huset'],
+    '2025':['Den sidste viking'],
+  },
+  'Thomas Bo Larsen':{
+    '2013':['Jagten'],
+    '2015':['En chance til','Idealisten'],
+    '2016':['Bedrag'],
+    '2017':['Far til fire på toppen'],
+    '2018':['Far til fire i solen','Advokaten'],
+    '2020':['Druk','Far til fire og vikingerne'],
+    '2022':['Julemandens datter 3'],
+    '2023':['Bytte bytte baby'],
+    '2024':['Familier som vores'],
+  },
+  'Sidse Babett Knudsen':{
+    '2011':['Borgen'],
+    '2012':['Sover Dolly på ryggen'],
+    '2014':['Kapgang','1864'],
+    '2019':['Kaptajn Bimse'],
+    '2020':['Kødt og blod','Undtagelsen'],
+    '2023':['Agent'],
+    '2024':['Vogter'],
+  },
+};
+
+const legendEl=document.getElementById('yearLegend');
+a10.forEach((name,i)=>{
+  const span=document.createElement('span');
+  span.className='legend-item';
+  const svg=`<svg width="20" height="10" viewBox="0 0 20 10" class="legend-swatch"><line x1="0" y1="5" x2="20" y2="5" stroke="${c10[i]}" stroke-width="${i===0?2.5:i===2?2:1.5}" stroke-dasharray="${dashes[i].join(' ')}"/></svg>`;
+  span.innerHTML=svg+'<span>'+name+'</span>';
+  legendEl.appendChild(span);
+});
+
+new Chart(document.getElementById('allChart'),{
   type:'line',
-  data:{labels:years,datasets:fn.map((a,i)=>({
-    label:a,data:fyd[i],
-    borderColor:fc[i],backgroundColor:'transparent',
-    borderWidth:i===0?1.5:i===1?2.5:1.5,
-    pointRadius:i===0?2:i===1?4:2,
-    pointBackgroundColor:fc[i],
-    borderDash:fd[i],
+  data:{labels:years,datasets:a10.map((name,i)=>({
+    label:name,
+    data:yd10[i],
+    borderColor:c10[i],
+    backgroundColor:'transparent',
+    borderWidth:i===0?2.5:i===2?2:1.5,
+    pointRadius:i===0?4:i===2?3:2,
+    pointBackgroundColor:c10[i],
+    borderDash:dashes[i],
     tension:0.3,
   }))},
   options:{
     responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:false}},
+    interaction:{mode:'index',intersect:false},
+    plugins:{
+      legend:{display:false},
+      tooltip:{
+        callbacks:{
+          title:items=>items[0].label,
+          label:ctx=>{
+            const name=ctx.dataset.label;
+            const year=ctx.label;
+            const count=ctx.raw;
+            if(!count) return null;
+            const titles=(productions[name]||{})[year]||[];
+            const line=' '+name+': '+count;
+            if(!titles.length) return line;
+            return [line, ...titles.map(t=>'   · '+t)];
+          },
+          filter:ctx=>ctx.raw>0,
+        }
+      }
+    },
     scales:{
       x:{grid:{color:grid},ticks:{color:tick,font:{size:11},maxRotation:45,autoSkip:false}},
       y:{min:0,max:7,grid:{color:grid},ticks:{stepSize:1,color:tick,font:{size:12}}}
